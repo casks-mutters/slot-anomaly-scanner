@@ -59,6 +59,7 @@ def main():
                 print(f"   Prev: 0x{prev.hex()}")
                 print(f"   New:  0x{value.hex()}")
                 print(f"   Block: {tip}")
+                print(f"   Time:  {time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime(w3.eth.get_block(tip).timestamp))} UTC")
                 print(f"   Commit: {keccak(addr.encode() + slot.to_bytes(32,'big') + value)}")
 
             last_values[key] = value
