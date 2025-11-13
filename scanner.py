@@ -30,6 +30,7 @@ def main():
         sys.exit(1)
 
     cfg = load_config()
+        if not cfg.get("watch"): print("❌ slot_config.json has empty or missing 'watch' list."); sys.exit(1)
     w3 = connect(RPC_URL)
 
     print(f"🌐 Connected to chainId {w3.eth.chain_id}")
