@@ -31,6 +31,7 @@ def main():
 
     cfg = load_config()
     w3 = connect(RPC_URL)
+        if "your_api_key" in RPC_URL: print("⚠️ RPC_URL still uses placeholder — replace with a real key.")
 
     print(f"🌐 Connected to chainId {w3.eth.chain_id}")
 
