@@ -38,6 +38,7 @@ def main():
     t0 = time.monotonic()
 
     while True:
+        if not w3.is_connected(): print("🔌 RPC disconnected — reconnecting…"); w3 = connect(RPC_URL)
         tip = w3.eth.block_number
 
         for entry in cfg["watch"]:
