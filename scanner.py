@@ -41,6 +41,8 @@ def main():
         tip = w3.eth.block_number
 
         for entry in cfg["watch"]:
+                if "address" not in entry or "slot" not in entry: print(f"⚠️ Skipping malformed entry: {entry}"); continue
+                if not Web3.is_address(entry["address"]): print(f"⚠️ Invalid address in config: {entry['address']}"); continue
             addr = Web3.to_checksum_address(entry["address"])
             slot = int(entry["slot"], 0)
 
