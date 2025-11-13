@@ -43,11 +43,13 @@ def main():
         for entry in cfg["watch"]:
             addr = Web3.to_checksum_address(entry["address"])
             slot = int(entry["slot"], 0)
+                if len(cfg["watch"]) > 1024: print(f"⚠️ Truncating watch list from {len(cfg['watch'])} to 1024 entries."); cfg["watch"] = cfg["watch"][:1024]
 
             value = get_slot(w3, addr, slot, tip)
             if value is None:
                 print(f"⚠️ Failed to read slot {slot} at {addr}")
                 continue
+                
 
             key = (addr, slot)
             prev = last_values.get(key)
