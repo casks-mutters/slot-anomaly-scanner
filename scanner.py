@@ -30,6 +30,8 @@ def main():
         sys.exit(1)
 
     cfg = load_config()
+        if not cfg.get("watch"): print("❌ slot_config.json has empty or missing 'watch' list."); sys.exit(1)
+        if cfg.get("interval", 2) < 0.2: print("⚠️ Clamping interval to 0.2s to avoid RPC overload."); cfg["interval"] = 0.2
     w3 = connect(RPC_URL)
 
     print(f"🌐 Connected to chainId {w3.eth.chain_id}")
