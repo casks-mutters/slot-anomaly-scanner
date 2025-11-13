@@ -66,7 +66,7 @@ def main():
         time.sleep(cfg.get("interval", 2))
 
         if time.monotonic() - t0 > 3600:
-            print("⏱️ Scanner still running…")
+            print(f"⏱️ Scanner still running at {time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())} UTC")
             t0 = time.monotonic()
 
 if __name__ == "__main__":
