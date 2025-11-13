@@ -59,7 +59,7 @@ def main():
                 print(f"   Prev: 0x{prev.hex()}")
                 print(f"   New:  0x{value.hex()}")
                 print(f"   Block: {tip}")
-                print(f"   Commit: {keccak(addr.encode() + slot.to_bytes(32,'big') + value)}")
+                print(f"   Commit: {keccak(addr.encode() + slot.to_bytes(32,'big') + prev + value)}")
 
             last_values[key] = value
 
